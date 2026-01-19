@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Lecture Reminder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 College Lecture Reminder</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Add Lecture Form -->
+        <section class="add-lecture-section">
+            <h2>Add New Lecture</h2>
+            <form id="lectureForm" class="lecture-form">
+                <div class="form-group">
+                    <label for="subjectName">Subject Name:</label>
+                    <input type="text" id="subjectName" required placeholder="e.g., Data Structures & Algorithms">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dayOfWeek">Day of Week:</label>
+                    <select id="dayOfWeek" required>
+                        <option value="">Select Day</option>
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                        <option value="saturday">Saturday</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startTime">Start Time:</label>
+                        <input type="time" id="startTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endTime">End Time:</label>
+                        <input type="time" id="endTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reminderTime">Remind me before (minutes):</label>
+                    <select id="reminderTime">
+                        <option value="5">5 minutes</option>
+                        <option value="10" selected>10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="20">20 minutes</option>
+                        <option value="30">30 minutes</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="add-btn">Add Lecture</button>
+            </form>
+        </section>
+
+        <!-- Weekly Calendar -->
+        <section class="calendar-section">
+            <h2>Weekly Schedule</h2>
+            <div class="calendar-grid" id="calendarGrid">
+                <div class="day-column" data-day="monday">
+                    <h3>Monday</h3>
+                    <div class="lectures-container" id="monday-lectures"></div>
+                </div>
+                <div class="day-column" data-day="tuesday">
+                    <h3>Tuesday</h3>
+                    <div class="lectures-container" id="tuesday-lectures"></div>
+                </div>
+                <div class="day-column" data-day="wednesday">
+                    <h3>Wednesday</h3>
+                    <div class="lectures-container" id="wednesday-lectures"></div>
+                </div>
+                <div class="day-column" data-day="thursday">
+                    <h3>Thursday</h3>
+                    <div class="lectures-container" id="thursday-lectures"></div>
+                </div>
+                <div class="day-column" data-day="friday">
+                    <h3>Friday</h3>
+                    <div class="lectures-container" id="friday-lectures"></div>
+                </div>
+                <div class="day-column" data-day="saturday">
+                    <h3>Saturday</h3>
+                    <div class="lectures-container" id="saturday-lectures"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Permission Banner -->
+        <div id="notificationBanner" class="notification-banner hidden">
+            <p>Enable notifications to get lecture reminders!</p>
+            <button id="enableNotifications">Enable Notifications</button>
+            <button id="dismissBanner">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Notification Popup -->
+    <div id="notificationPopup" class="notification-popup hidden">
+        <div class="notification-content">
+            <h3>📢 Lecture Reminder</h3>
+            <p id="notificationMessage"></p>
+            <div class="notification-actions">
+                <button id="dismissNotification">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
